@@ -40,14 +40,38 @@ function relate(id) {
   scrollBy({ top: list.getBoundingClientRect().top - before, behavior: "instant" });
 }
 
+// one row of the page is marked at a time: a project, or a publication, a degree or a job
+const rows = [...document.querySelectorAll(".row")];
+const first = buttons.find(b => b.hasAttribute("aria-current")).dataset.id;
+
+function display(id) {
+  for (const a of panel.querySelectorAll("article")) {
+    if (a.id === `p-${id}` && a.hidden) panel.scrollTop = 0;
+    a.hidden = a.id !== `p-${id}`;
+  }
+}
+
 function show(id) {
   if (!buttons.some(b => b.dataset.id === id)) return;
   for (const b of buttons) {
     if (b.dataset.id === id) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current");
   }
-  for (const a of panel.querySelectorAll("article")) a.hidden = a.id !== `p-${id}`;
-  panel.scrollTop = 0;
+  for (const r of rows) r.classList.remove("on");
+  display(id);
   relate(id);
+}
+
+// the other rows have no page of their own: the panel goes back to the first project
+function mark(row) {
+  for (const b of buttons) b.removeAttribute("aria-current");
+  for (const r of rows) r.classList.toggle("on", r === row);
+  display(first);
+  relate(row.dataset.id);
+}
+for (const r of rows) {
+  r.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") mark(r); });
+  r.addEventListener("click", () => mark(r));
+  r.addEventListener("focusin", () => mark(r));
 }
 
 function close() {

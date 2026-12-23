@@ -42,7 +42,7 @@ ${date(p)}
 const projects = (kind, title, current) =>
   section(kind, title, list("entries", SITE.projects.filter(p => p.kind === kind).map(p => entry(p, current))));
 
-const job = c => `<li>${date(c)}<span><span class="role">${esc(c.role)}</span>${esc(c.org)}</span></li>`;
+const job = c => `<li class="row">${date(c)}<span><span class="role">${esc(c.role)}</span>${esc(c.org)}</span></li>`;
 const education = () => section("education", "Education", list("cv", SITE.cv.filter(c => c.edu).map(job)));
 function experience(shown = Infinity) {
   const jobs = SITE.cv.filter(c => !c.edu).map(job);
@@ -78,7 +78,7 @@ ${directions.map(d => `<div role="tabpanel" id="d-${d.id}" aria-labelledby="t-${
 
 const publications = withAuthors => section("publications", "Publications", list("pubs", SITE.publications.map(u => {
   const p = byId[u.id];
-  return `<li><span class="year">${u.year}</span><div><h3>${esc(p.title)}</h3><p>${withAuthors ? authors(etAl(p.authors)) + " " : ""}<cite>${esc(u.venue)}</cite>${esc(u.rest)} ${p.links.map(l => link(l, p.title)).join(" ")}</p></div></li>`;
+  return `<li class="row" data-id="${u.id}"><span class="year">${u.year}</span><div><h3>${esc(p.title)}</h3><p>${withAuthors ? authors(etAl(p.authors)) + " " : ""}<cite>${esc(u.venue)}</cite>${esc(u.rest)} ${p.links.map(l => link(l, p.title)).join(" ")}</p></div></li>`;
 })));
 
 const detail = (p, current) => `<article id="p-${p.id}"${p.id === current ? "" : " hidden"}>

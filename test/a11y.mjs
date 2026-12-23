@@ -56,6 +56,17 @@ try {
         assert.ok(Math.abs(await top() - before) <= 1, `${name} ${id}: the list moved`);
         await page.keyboard.press("Escape");
       }
+
+      // publications, education and experience are marked too, one row at a time, without opening the sheet
+      const marked = () => page.$$eval(".row.on, .entry:has([aria-current])", all => all.length);
+      for (const list of ["pubs", "cv"]) {
+        await page.waitForFunction(() => innerWidth > 900 || getComputedStyle(document.getElementById("panel")).visibility === "hidden");
+        await page.click(`.${list} .row :is(h3, .role)`);
+        assert.equal(await page.$eval(`.${list} .row`, r => r.classList.contains("on")), true, `${name} ${list}`);
+        assert.equal(await marked(), 1, `${name} ${list}`);
+        assert.equal(await page.$eval("#panel", p => p.classList.contains("open")), false, `${name} ${list}`);
+        if (list === "cv") await scan(page, `${name} ${list}`);
+      }
       await page.close();
     }
   }

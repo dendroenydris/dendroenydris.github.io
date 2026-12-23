@@ -94,7 +94,7 @@ export const SITE = {
       title: "Formal Normative Reasoning with Answer-Set Programming",
       tags: "formal ethics, logic programming",
       what: "B.Sc. project",
-      where: "Sorbonne University, Paris",
+      where: "Sorbonne University",
       text: "People can agree on the facts of a case and still disagree about what is right. Formalising their principles shows where the disagreement lies. Scenarios with explicit causal trees and deontological and consequentialist principles are written as answer-set programs, so one case can be judged under each. A graphical interface lets non-experts inspect and edit the assumptions.",
       links: [],
     },
@@ -146,6 +146,6 @@ export const SITE = {
     { from: "2024-04", to: "2024-06", role: "Research Assistant, explainability", org: "DAI-Lab, TU Berlin" },
     { from: "2023-04", to: "2023-07", label: "Summer 2023", role: "Teaching Assistant, Reinforcement Learning", org: "ESIEE Paris" },
     { from: "2023-10", to: "2026-12", edu: true, role: "M.Sc. Computer Science", org: "TU Berlin" },
-    { from: "2019-09", to: "2023-07", edu: true, role: "B.Sc. Computer Science and Mathematics", org: "Sorbonne University, Paris" },
+    { from: "2019-09", to: "2023-07", edu: true, role: "B.Sc. Computer Science and Mathematics", org: "Sorbonne University" },
   ],
 };
