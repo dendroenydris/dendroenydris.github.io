@@ -9,8 +9,8 @@ export const SITE = {
     "A model is at once a production and a text: it generates, and it can be read. Yuxin Xue’s research moves between the two, from how generative models give form to the possible to how their inner structure becomes intelligible.",
   // the two research directions
   interests: [
-    ["Generative models", "diffusion models, language models, evaluation"],
-    ["Interpretability", "representations, mechanisms, causal interventions"],
+    ["Generative models", ["diffusion models", "inverse problems", "statistical modelling", "climate applications"]],
+    ["Interpretability", ["mechanistic interpretability", "causal inference", "knowledge representation", "alignment"]],
   ],
   introWork:
     "Yuxin Xue is a full-stack AI engineer. Their practice concerns the passage of language models into use: RAG, agentic and NLP systems, built on vector databases and Azure cloud services, and carried from fine-tuning and evaluation into production.",
