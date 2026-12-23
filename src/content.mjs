@@ -6,12 +6,12 @@ export const SITE = {
   linkedin: "https://www.linkedin.com/in/yuxin-x-282b7b213/",
   // each introduction: an opening sentence, set large, and the rest
   introResearch: [
-    "Yuxin Xue is a machine learning researcher based in Berlin, who works across language models, diffusion models and formal ethics.",
-    "Grounded in interpretability and the study of evaluation, the work traces how language models hold on to facts after the world has changed, whom image models draw when nobody is specified, and what a coarse global forecast can say about the wind in one place. The research focuses on how generative models represent and use what they have learned, and on whether evaluations measure what they claim to. Alongside research, Xue builds agents and tools that have to show their evidence.",
+    "Yuxin Xue is a machine learning researcher based in Berlin, working on the conditions under which a model can be said to know.",
+    "A generative model is an archive that speaks. It repeats what was inscribed in it, detached from the time and place in which it held, and its repetitions settle into norms. The research follows this detachment: facts that persist in a language model after their validity has lapsed; the default figure that appears in a generated image when none is named; the wind of a single place, inferred from a forecast too coarse to contain it. Measurement is held to the same scrutiny, since a benchmark also produces the object it claims to observe. The methods are causal intervention, diffusion modelling and formal logic. The work is published in the Journal of Advances in Modeling Earth Systems and accepted at AI and Ethics.",
   ],
   introWork: [
-    "Yuxin Xue is a full-stack AI engineer based in Berlin, who works across RAG, agents and natural language processing.",
-    "Grounded in research on language models and their evaluation, the work builds systems whose output can be checked: a register of environmental commitments in which each entry points to its source page, an assistant that cites a source for every sentence, and a repair agent that keeps a patch only after an independent check. The practice runs from LLM fine-tuning and evaluation to vector databases, Azure cloud services and production deployment.",
+    "Yuxin Xue is a full-stack AI engineer based in Berlin, building language systems that answer for what they say.",
+    "Every automated statement raises the question of its authority: who speaks, from which source, and what would count as refutation. The work treats this as a problem of construction, and builds evidence into the form of the output. At Qenergy, a register of environmental commitments ties each entry to its passage in the source document, and an assistant for management gives a source for every sentence it writes. AccessWright, an agent that repairs inaccessible code, submits each patch to an independent verifier and discards what does not hold. The practice spans RAG, agents, LLM fine-tuning and evaluation, vector databases and Azure cloud services, through to production deployment.",
   ],
 
   // id refers to a project below, which supplies title, authors and links
