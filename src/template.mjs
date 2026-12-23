@@ -52,7 +52,8 @@ function experience(shown = Infinity) {
 }
 
 const interests = () => section("interests", `<span class="sr-only">Research interests</span>`,
-  `<dl class="interests">\n${SITE.interests.map(([term, directions]) => `<div><dt>${term}</dt>${directions.map(d => `<dd>${esc(d)}</dd>`).join("")}</div>`).join("\n")}\n</dl>`);
+  `<div class="interests"><ul role="list">\n${SITE.interests.map(([term, main]) => `<li${main ? ' class="main"' : ""}>${esc(term)}</li>`).join("\n")}\n</ul></div>
+<button class="pause" type="button" aria-pressed="false" aria-label="Pause the moving text" hidden></button>`);
 
 const publications = withAuthors => section("publications", "Publications", list("pubs", SITE.publications.map(u => {
   const p = byId[u.id];

@@ -39,3 +39,15 @@ more?.addEventListener("click", () => more.setAttribute("aria-expanded", more.ge
 show(new URLSearchParams(location.search).get("p"));
 // fetch the other images once the page is ready, so that they do not flash in on hover
 addEventListener("load", () => { for (const i of panel.querySelectorAll("img")) i.loading = "eager"; });
+
+// the research interests move as one line, unless the reader prefers no motion
+const line = document.querySelector(".interests");
+if (line && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const copy = line.firstElementChild.cloneNode(true);
+  copy.setAttribute("aria-hidden", "true");
+  line.append(copy);
+  line.classList.add("moving");
+  const pause = document.querySelector(".pause");
+  pause.hidden = false;
+  pause.addEventListener("click", () => pause.setAttribute("aria-pressed", line.classList.toggle("paused")));
+}
