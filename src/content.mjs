@@ -4,11 +4,15 @@ export const SITE = {
   email: "yuxin.xue@campus.tu-berlin.de",
   github: "https://github.com/dendroenydris",
   linkedin: "https://www.linkedin.com/in/yuxin-x-282b7b213/",
-  interest:
-    "I study how generative models represent and use what they have learned, and whether evaluations measure what they claim to, so that machine learning systems can be understood, tested and trusted.",
-
-  interestWork:
-    "Full Stack AI Engineer focused on developing RAG, agentic and NLP solutions using Azure Cloud services and vector databases, with experience in LLM fine-tuning, evaluation and production deployment.",
+  // each introduction: an opening sentence, set large, and the rest
+  introResearch: [
+    "Yuxin Xue is a machine learning researcher based in Berlin, who works across language models, diffusion models and formal ethics.",
+    "Grounded in interpretability and the study of evaluation, the work traces how language models hold on to facts after the world has changed, whom image models draw when nobody is specified, and what a coarse global forecast can say about the wind in one place. The research focuses on how generative models represent and use what they have learned, and on whether evaluations measure what they claim to. Alongside research, Xue builds agents and tools that have to show their evidence.",
+  ],
+  introWork: [
+    "Yuxin Xue is a full-stack AI engineer based in Berlin, who works across RAG, agents and natural language processing.",
+    "Grounded in research on language models and their evaluation, the work builds systems whose output can be checked: a register of environmental commitments in which each entry points to its source page, an assistant that cites a source for every sentence, and a repair agent that keeps a patch only after an independent check. The practice runs from LLM fine-tuning and evaluation to vector databases, Azure cloud services and production deployment.",
+  ],
 
   // id refers to a project below, which supplies title, authors and links
   publications: [
@@ -34,7 +38,7 @@ export const SITE = {
       what: "Journal article",
       where: "Journal of Advances in Modeling Earth Systems 18(3), 2026",
       authors: "Springenberg, M., Otero, N., Xue, Y., Ma, J.",
-      text: "We act locally on a future that global models describe coarsely and with uncertainty. DiffScale learns what fine-scale wind fields are likely given a coarse subseasonal forecast: one conditional diffusion model covers four spatial scales and 42 lead times, with a mean absolute error up to 13% below the operational ECMWF forecast. I helped build the training and sampling pipeline.",
+      text: "We act locally on a future that global models describe coarsely and with uncertainty. DiffScale learns what fine-scale wind fields are likely given a coarse subseasonal forecast: one conditional diffusion model covers four spatial scales and 42 lead times, with a mean absolute error up to 13% below the operational ECMWF forecast. Xue helped build the training and sampling pipeline.",
       links: [["doi", "https://doi.org/10.1029/2025MS005282"]],
     },
     {
@@ -43,7 +47,7 @@ export const SITE = {
       tags: "latent diffusion, VAE",
       what: "Research project",
       where: "Fraunhofer HHI",
-      text: "The same physical system looks different at every scale. Can the relation between scales be learned when no two observations are matched? A score-based diffusion bridge translates between resolutions in the latent space of a KL-VAE, which I implemented and trained. Samples were evaluated with LPIPS, MMD and Wasserstein distance.",
+      text: "The same physical system looks different at every scale. Can the relation between scales be learned when no two observations are matched? A score-based diffusion bridge translates between resolutions in the latent space of a KL-VAE, implemented and trained by Xue. Samples were evaluated with LPIPS, MMD and Wasserstein distance.",
       links: [],
     },
     {
@@ -53,7 +57,7 @@ export const SITE = {
       what: "Journal article",
       where: "AI and Ethics, accepted 2026",
       authors: "Kurcjusz-Gzowska, M., Xue, Y., Dziegielewski, J., Kwinta, J., Piatokha, K., Solodovnyk, O., Tarasiewicz, M., Tokarska, J.",
-      text: "Generated images carry assumptions about who is typical, and so do the instruments that measure them. I designed a study of whether prompts can correct the first, and validated the second against two human raters: CLIP was close to chance on skin tone, ethnicity and cultural setting, while a vision-language model met a threshold fixed in advance. Prompts changed who was depicted, but often replaced one default with another.",
+      text: "Generated images carry assumptions about who is typical, and so do the instruments that measure them. Xue designed a study of whether prompts can correct the first, and validated the second against two human raters: CLIP was close to chance on skin tone, ethnicity and cultural setting, while a vision-language model met a threshold fixed in advance. Prompts changed who was depicted, but often replaced one default with another.",
       links: [],
     },
     {

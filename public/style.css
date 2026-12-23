@@ -25,7 +25,9 @@ ul { list-style:none; }
 
 .rail { border-right:4px solid var(--ink); position:sticky; top:0; height:100vh; display:flex; justify-content:center; }
 h1 { writing-mode:vertical-rl; transform:rotate(180deg); font:900 var(--name)/.8 var(--poster); letter-spacing:-.01em; text-transform:uppercase; padding:22px 0; white-space:nowrap; }
-.intro { padding:22px var(--pad) 24px; font:500 clamp(1.4375rem, 2.05vw, 2.125rem)/1.16 var(--sans); letter-spacing:-.012em; text-wrap:pretty; }
+.intro { padding:22px var(--pad) 26px; font-family:var(--sans); font-weight:500; text-wrap:pretty; }
+.intro p:first-child { font-size:clamp(1.4375rem, 2.05vw, 2.125rem); line-height:1.16; letter-spacing:-.012em; }
+.intro p + p { margin-top:16px; max-width:44rem; font-size:1rem; line-height:1.42; }
 
 .block { border-top:4px solid var(--ink); }
 .block h2 { padding:13px var(--pad) 9px; font:900 clamp(2.25rem, 3.05vw, 3.5rem)/.8 var(--poster); letter-spacing:-.005em; text-transform:uppercase; }

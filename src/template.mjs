@@ -65,11 +65,11 @@ const detail = (p, current) => `<article id="p-${p.id}"${p.id === current ? "" :
 
 const VIEWS = {
   academic: {
-    path: "research", title: "Yuxin Xue, machine learning research", intro: SITE.interest, current: "thesis", paper: "#f7f6f1",
+    path: "research", title: "Yuxin Xue, machine learning research", intro: SITE.introResearch, current: "thesis", paper: "#f7f6f1",
     body: c => [projects("research", "Research", c), projects("engineering", "Engineering", c), publications(true), education(), experience()],
   },
   work: {
-    path: "work", title: "Yuxin Xue, AI engineer", intro: SITE.interestWork, current: "extract", paper: "#dcdfe0",
+    path: "work", title: "Yuxin Xue, AI engineer", intro: SITE.introWork, current: "extract", paper: "#dcdfe0",
     body: c => [experience(2), projects("engineering", "Engineering", c), education(), projects("research", "Research", c), publications(false)],
   },
 };
@@ -101,11 +101,11 @@ export function pages(siteUrl) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${v.title}</title>
-<meta name="description" content="${esc(v.intro)}">
+<meta name="description" content="${esc(v.intro[0])}">
 <meta name="theme-color" content="${v.paper}">
 <meta property="og:type" content="website">
 <meta property="og:title" content="${v.title}">
-<meta property="og:description" content="${esc(v.intro)}">${url ? `
+<meta property="og:description" content="${esc(v.intro[0])}">${url ? `
 <meta property="og:url" content="${url}">
 <link rel="canonical" href="${url}">` : ""}
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -117,7 +117,7 @@ export function pages(siteUrl) {
 <body>
 <header class="rail"><h1>${SITE.name}</h1></header>
 <main>
-<p class="intro">${esc(v.intro)}</p>
+<div class="intro"><p>${esc(v.intro[0])}</p><p>${esc(v.intro[1])}</p></div>
 ${v.body(v.current).join("\n")}
 <section class="contact" aria-label="Contact">
 <a class="mail" href="mailto:${SITE.email}">${SITE.email}</a>
