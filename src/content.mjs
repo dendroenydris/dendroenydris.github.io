@@ -92,7 +92,7 @@ export const SITE = {
       links: [],
     },
     {
-      id: "accesswright", kind: "engineering", from: "2026-10", to: null,
+      id: "accesswright", kind: "engineering", from: "2026-10", to: "2026-12",
       title: "AccessWright: Verified LLM Repair Agent",
       tags: "coding agents, verification",
       what: "Open source",
