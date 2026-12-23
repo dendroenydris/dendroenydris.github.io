@@ -45,6 +45,8 @@ try {
       if (await page.$(".tabs")) for (const [id, direction] of [["latentbridge", "t-generative"], ["ethics", "t-interpretability"]]) {
         const button = `.entry [data-id="${id}"]`;
         const top = () => page.$eval(button, b => Math.round(b.getBoundingClientRect().top));
+        // in a narrow window the sheet has to be gone first
+        await page.waitForFunction(() => innerWidth > 900 || getComputedStyle(document.getElementById("panel")).visibility === "hidden");
         await page.$eval(button, b => b.scrollIntoView({ block: "center" }));
         const before = await top();
         await page.click(button);
@@ -53,7 +55,6 @@ try {
         assert.ok(await page.$eval(`.fields [data-projects~="${id}"]`, f => f.classList.contains("hit")), `${name} ${id}`);
         assert.ok(Math.abs(await top() - before) <= 1, `${name} ${id}: the list moved`);
         await page.keyboard.press("Escape");
-        await new Promise(r => setTimeout(r, 400));
       }
       await page.close();
     }
