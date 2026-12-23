@@ -7,7 +7,7 @@
   },
   "scripts": {
     "build": "node build.mjs",
-    "check": "npm run build && html-validate \"dist/*.html\" && node test/a11y.mjs"
+    "check": "npm run build && html-validate \"dist/**/*.html\" && node test/a11y.mjs"
   },
   "dependencies": {
     "@fontsource/big-shoulders-display": "^5.3.1",

@@ -54,7 +54,7 @@ const publications = withAuthors => section("publications", "Publications", list
 })));
 
 const detail = (p, current) => `<article id="p-${p.id}"${p.id === current ? "" : " hidden"}>
-<div class="plate"><img src="plates/${p.id}.png" width="1000" height="625" alt=""${p.id === current ? "" : ' loading="lazy"'}></div>
+<div class="plate"><img src="../plates/${p.id}.png" width="1000" height="625" alt=""${p.id === current ? "" : ' loading="lazy"'}></div>
 <p class="meta">${span(p)} · ${esc(p.what)}${p.where ? `<br>${esc(p.where)}` : ""}</p>
 <h3>${esc(p.title)}</h3>
 <p>${esc(p.text)}</p>${p.authors ? `\n<p class="authors">${authors(p.authors)}</p>` : ""}${p.links.length ? `\n<p class="links">${p.links.map(l => link(l, p.title)).join(" ")}</p>` : ""}
@@ -62,21 +62,37 @@ const detail = (p, current) => `<article id="p-${p.id}"${p.id === current ? "" :
 
 const VIEWS = {
   academic: {
-    file: "index.html", title: "Yuxin Xue, machine learning research", intro: SITE.interest, current: "thesis", paper: "#f7f6f1",
+    path: "research", title: "Yuxin Xue, machine learning research", intro: SITE.interest, current: "thesis", paper: "#f7f6f1",
     body: c => [projects("research", "Research", c), projects("engineering", "Engineering", c), publications(true), education(), experience()],
   },
   work: {
-    file: "work.html", title: "Yuxin Xue, AI engineer", intro: SITE.interestWork, current: "extract", paper: "#dcdfe0",
+    path: "work", title: "Yuxin Xue, AI engineer", intro: SITE.interestWork, current: "extract", paper: "#dcdfe0",
     body: c => [experience(2), projects("engineering", "Engineering", c), education(), projects("research", "Research", c), publications(false)],
   },
 };
 
+// the bare address leads to the research page
+const home = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="refresh" content="0; url=research/">
+<title>${SITE.name}</title>
+<link rel="canonical" href="research/">
+</head>
+<body>
+<main><h1>${SITE.name}</h1><p><a href="research/">Research</a></p></main>
+</body>
+</html>
+`;
+
 export function pages(siteUrl) {
-  return Object.entries(VIEWS).map(([view, v]) => {
-    const url = siteUrl && `${siteUrl.replace(/\/$/, "")}/${v.file === "index.html" ? "" : v.file}`;
+  const views = Object.entries(VIEWS).map(([view, v]) => {
+    const url = siteUrl && `${siteUrl.replace(/\/$/, "")}/${v.path}/`;
     // the panel starts with the current project, so that it also comes first without JavaScript
     const details = [byId[v.current], ...SITE.projects.filter(p => p.id !== v.current)];
-    return [v.file, `<!DOCTYPE html>
+    return [`${v.path}/index.html`, `<!DOCTYPE html>
 <html lang="en" data-view="${view}">
 <head>
 <meta charset="utf-8">
@@ -89,11 +105,11 @@ export function pages(siteUrl) {
 <meta property="og:description" content="${esc(v.intro)}">${url ? `
 <meta property="og:url" content="${url}">
 <link rel="canonical" href="${url}">` : ""}
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preload" href="fonts/big-shoulders-display-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
-<noscript><link rel="stylesheet" href="noscript.css"></noscript>
-<script type="module" src="site.js"></script>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/big-shoulders-display-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<noscript><link rel="stylesheet" href="../noscript.css"></noscript>
+<script type="module" src="../site.js"></script>
 </head>
 <body>
 <header class="rail"><h1>${SITE.name}</h1></header>
@@ -114,4 +130,5 @@ ${details.map(p => detail(p, v.current)).join("\n")}
 </html>
 `];
   });
+  return [["index.html", home], ...views];
 }

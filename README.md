@@ -1,6 +1,6 @@
 # Personal website
 
-A static site with two pages: `index.html` (research) and `work.html` (engineering).
+A static site with two pages: [`/research`](https://dendroenydris.github.io/research/) and [`/work`](https://dendroenydris.github.io/work/). The bare address leads to `/research`.
 
 - `src/content.mjs`: all text
 - `src/template.mjs`: HTML
@@ -9,7 +9,7 @@ A static site with two pages: `index.html` (research) and `work.html` (engineeri
 
 ```sh
 npm ci
-npm run build   # then open dist/index.html
+npm run build   # then open dist/research/index.html
 npm run check   # build, validate the HTML, test accessibility in Chrome (WCAG 2.2 AA)
 ```
 

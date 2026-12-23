@@ -17,7 +17,7 @@ async function scan(page, name) {
 }
 
 try {
-  for (const file of ["index.html", "work.html"]) {
+  for (const file of ["research/index.html", "work/index.html"]) {
     for (const width of [1440, 1024, 390, 320]) {
       const page = await browser.newPage(), name = `${file} ${width}`;
       page.on("pageerror", e => problems.push(`${name}: ${e.message}`));
