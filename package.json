@@ -1,0 +1,22 @@
+{
+  "name": "yuxin-xue-site",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "check": "npm run build && html-validate \"dist/*.html\" && node test/a11y.mjs"
+  },
+  "dependencies": {
+    "@fontsource/big-shoulders-display": "^5.3.1",
+    "@fontsource/courier-prime": "^5.3.1",
+    "@fontsource/libre-franklin": "^5.3.1"
+  },
+  "devDependencies": {
+    "axe-core": "^4.14.1",
+    "html-validate": "^11.30.0",
+    "puppeteer-core": "^26.3.0"
+  }
+}

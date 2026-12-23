@@ -1,0 +1,5 @@
+/* without JavaScript every project is written out in full */
+.fold { grid-template-rows:1fr !important; visibility:visible !important; }
+#panel article[hidden] { display:flex; margin-top:2.5rem; }
+#panel .close { display:none; }
+@media (max-width: 900px) { #panel { position:static; max-height:none; transform:none; visibility:visible; } }
