@@ -6,7 +6,7 @@ export const SITE = {
   linkedin: "https://www.linkedin.com/in/yuxin-x-282b7b213/",
   // a stance in one or two sentences; projects are not mentioned here
   introResearch:
-    "Yuxin Xue works on generative modelling and interpretability: how a credible model of the world is formed from incomplete and noisy observation; how a model’s own cognitive structure and intent take shape, how they may be understood and refined, and whether they warrant trust.",
+    "Yuxin Xue works on generative modelling and interpretability: how a credible model of the world is formed from incomplete and noisy observation; whether cognitive structure and intent can be discerned within a model, how they take shape, how they may be understood and refined, and how far they warrant trust.",
   // one moving line of interests; true marks a main direction
   interests: [
     ["Generative models", true], ["diffusion models"], ["inverse problems"], ["statistical modelling"], ["climate applications"],
