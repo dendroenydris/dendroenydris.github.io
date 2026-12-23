@@ -7,10 +7,10 @@ export const SITE = {
   // a stance in one or two sentences; projects are not mentioned here
   introResearch:
     "Yuxin Xue works on generative modelling and interpretability: how a reliable model of the world is formed from incomplete and noisy observation; whether cognitive structure and intent can be discerned within a model, how they take shape, how they may be understood and refined, and how far they warrant trust.",
-  // one moving line of interests; true marks a main direction
+  // set in small type under the introduction
   interests: [
-    ["Generative models", true], ["diffusion models"], ["inverse problems"], ["statistical modelling"], ["climate applications"],
-    ["Interpretability", true], ["causal inference"], ["mechanistic interpretability"], ["knowledge representation"], ["alignment"],
+    ["Generative models", ["diffusion models", "inverse problems", "statistical modelling", "climate applications"]],
+    ["Interpretability", ["mechanistic interpretability", "causal inference", "knowledge representation", "alignment"]],
   ],
   introWork:
     "Yuxin Xue is a full-stack AI engineer. Their practice concerns the passage of language models into use: RAG, agentic and NLP systems, built on vector databases and Azure cloud services, and carried from fine-tuning and evaluation into production.",

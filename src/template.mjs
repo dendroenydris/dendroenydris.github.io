@@ -51,9 +51,8 @@ function experience(shown = Infinity) {
   return section("experience", button, `${list("cv", jobs.slice(0, shown))}\n<div class="fold" id="earlier">${list("cv", jobs.slice(shown))}</div>`);
 }
 
-const interests = () => section("interests", `<span class="sr-only">Research interests</span>`,
-  `<div class="interests"><ul role="list">\n${SITE.interests.map(([term, main]) => `<li${main ? ' class="main"' : ""}>${esc(term)}</li>`).join("\n")}\n</ul></div>
-<button class="pause" type="button" aria-pressed="false" aria-label="Pause the moving text" hidden></button>`);
+const interests = () => `<h2 class="sr-only">Research interests</h2>
+<dl class="interests">\n${SITE.interests.map(([main, terms]) => `<div><dt>${esc(main)}</dt> <dd>${esc(terms.join(", "))}</dd></div>`).join("\n")}\n</dl>`;
 
 const publications = withAuthors => section("publications", "Publications", list("pubs", SITE.publications.map(u => {
   const p = byId[u.id];

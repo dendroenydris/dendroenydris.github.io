@@ -6,7 +6,7 @@ import { pages } from "./src/template.mjs";
 const FONTS = {
   "big-shoulders-display": ["latin-900-normal"],
   "courier-prime": ["latin-400-normal", "latin-400-italic", "latin-700-normal"],
-  "libre-franklin": ["latin-500-normal"],
+  "libre-franklin": ["latin-400-normal", "latin-500-normal", "latin-700-normal"],
 };
 
 await rm("dist", { recursive: true, force: true });

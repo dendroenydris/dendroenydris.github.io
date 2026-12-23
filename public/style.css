@@ -2,7 +2,9 @@
 @font-face { font-family:"Courier Prime"; font-weight:400; font-display:swap; src:url(fonts/courier-prime-latin-400-normal.woff2) format("woff2"); }
 @font-face { font-family:"Courier Prime"; font-weight:400; font-style:italic; font-display:swap; src:url(fonts/courier-prime-latin-400-italic.woff2) format("woff2"); }
 @font-face { font-family:"Courier Prime"; font-weight:700; font-display:swap; src:url(fonts/courier-prime-latin-700-normal.woff2) format("woff2"); }
+@font-face { font-family:"Libre Franklin"; font-weight:400; font-display:swap; src:url(fonts/libre-franklin-latin-400-normal.woff2) format("woff2"); }
 @font-face { font-family:"Libre Franklin"; font-weight:500; font-display:swap; src:url(fonts/libre-franklin-latin-500-normal.woff2) format("woff2"); }
+@font-face { font-family:"Libre Franklin"; font-weight:700; font-display:swap; src:url(fonts/libre-franklin-latin-700-normal.woff2) format("woff2"); }
 
 :root {
   --paper:#f7f6f1; --ink:#141414; --mark:#e6ff3d; --on-mark:var(--ink); --grey:#66635b; --rule:#cfccc3;
@@ -30,21 +32,11 @@ h1 { writing-mode:vertical-rl; transform:rotate(180deg); font:900 var(--name)/.8
 .block { border-top:4px solid var(--ink); }
 .block h2 { padding:13px var(--pad) 9px; font:900 clamp(2.25rem, 3.05vw, 3.5rem)/.8 var(--poster); letter-spacing:-.005em; text-transform:uppercase; }
 
-/* research interests: one line that moves slowly (started by site.js); without motion it wraps as text */
-#interests { padding:0; }
-.block:has(> .interests) { position:relative; }
-.interests { overflow:hidden; padding:11px var(--pad) 12px; }
-.interests ul { display:flex; flex-wrap:wrap; align-items:baseline; column-gap:1.5rem; row-gap:4px; }
-.interests li { font:500 1.125rem/1.2 var(--sans); white-space:nowrap; }
-.interests .main { font:900 2rem/1 var(--poster); text-transform:uppercase; }
-.interests.moving { display:flex; padding-inline:0 2.75rem; clip-path:inset(0 2.75rem 0 0); }
-.moving ul { flex:none; flex-wrap:nowrap; padding-right:1.5rem; animation:flow 70s linear infinite; }
-.interests.moving:hover ul, .interests.paused ul { animation-play-state:paused; }
-@keyframes flow { from { transform:translateX(var(--pad)); } to { transform:translateX(calc(var(--pad) - 100%)); } }
-.pause { position:absolute; right:0; top:0; bottom:0; width:2.75rem; display:grid; place-items:center; }
-.pause[hidden] { display:none; }
-.pause::before { content:""; width:7px; height:10px; border:solid currentColor; border-width:0 2px; }
-.pause[aria-pressed="true"]::before { width:0; height:0; border-width:5px 0 5px 9px; border-color:transparent currentColor; }
+/* research interests: small type that continues the introduction */
+.interests { margin-top:-8px; padding:0 var(--pad) 24px; font:400 1rem/1.45 var(--sans); text-wrap:pretty; }
+.interests :is(div, dt, dd) { display:inline; }
+.interests dt { font-weight:700; margin-right:.35em; white-space:nowrap; }
+.interests div:not(:last-child) dd { margin-right:.9em; }
 
 /* dates share one column on the whole page, so all titles start on the same line */
 .role, .entry h3, .pubs h3 { font:500 1rem/1.3 var(--sans); }
