@@ -57,6 +57,14 @@ try {
         await page.keyboard.press("Escape");
       }
 
+      // the mark follows the selection only: a hovered row must not light up beside the selected one
+      const lit = () => page.$$eval(".entry, .row", all => all.filter(e => getComputedStyle(e).backgroundColor !== "rgba(0, 0, 0, 0)").length);
+      for (const row of [".entry:nth-child(3)", ".pubs .row:nth-child(2)", ".cv .row:nth-child(2)"]) {
+        await page.waitForFunction(() => innerWidth > 900 || getComputedStyle(document.getElementById("panel")).visibility === "hidden");
+        await page.hover(row);
+        assert.equal(await lit(), 1, `${name} ${row} hovered`);
+      }
+
       // publications, education and experience are marked too, one row at a time, without opening the sheet
       const marked = () => page.$$eval(".row.on, .entry:has([aria-current])", all => all.length);
       for (const list of ["pubs", "cv"]) {

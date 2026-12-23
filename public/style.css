@@ -56,11 +56,13 @@ h1 { writing-mode:vertical-rl; transform:rotate(180deg); font:900 var(--name)/.8
 
 .entry { position:relative; display:grid; grid-template-columns:var(--date) minmax(0, 1fr) 6.5625rem 11.875rem; padding:9px var(--pad); border-bottom:1px solid var(--rule); }
 .entry:last-child { border-bottom:none; }
+.entry, .row, .tabs { -webkit-tap-highlight-color:transparent; }
 .entry h3 { padding-right:12px; text-wrap:balance; }
 .entry button::after { content:""; position:absolute; inset:0; }   /* the whole row is the target */
 .entry .focus { color:var(--grey); font-size:.84375rem; }
-.entry:is(:hover, :has([aria-current])), .row:is(:hover, .on) { background:var(--mark); }
-.entry:is(:hover, :has([aria-current])), .row:is(:hover, .on), [data-view="work"] .entry:is(:hover, :has([aria-current])) .focus { color:var(--on-mark); }
+/* only the selected row is marked, never a hovered one: a held finger counts as hovering and would light a second row */
+.entry:has([aria-current]), .row.on { background:var(--mark); }
+.entry:has([aria-current]), .row.on, [data-view="work"] .entry:has([aria-current]) .focus { color:var(--on-mark); }
 .entry button:focus-visible { outline:none; }
 .entry button:focus-visible::after { outline:3px solid var(--on-mark); outline-offset:-6px; }
 
