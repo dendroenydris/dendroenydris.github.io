@@ -6,7 +6,7 @@ export const SITE = {
   linkedin: "https://www.linkedin.com/in/yuxin-x-282b7b213/",
   // a stance in one or two sentences; projects are not mentioned here
   introResearch:
-    "Yuxin Xue studies how generative models represent and act upon what they have learned, and the validity of the measures by which they are judged, so that machine learning systems may be understood, tested and trusted.",
+    "Yuxin Xue works on the mechanistic interpretability and evaluation of generative models. Their research uses causal interventions to ask how learned knowledge is represented and which mechanisms govern its use, and examines the construct validity of the evaluations on which claims about model behaviour rest, toward AI systems that can be understood, tested and trusted.",
   introWork:
     "Yuxin Xue is a full-stack AI engineer. Their practice concerns the passage of language models into use: RAG, agentic and NLP systems, built on vector databases and Azure cloud services, and carried from fine-tuning and evaluation into production.",
 
