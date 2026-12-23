@@ -6,7 +6,7 @@ export const SITE = {
   linkedin: "https://www.linkedin.com/in/yuxin-x-282b7b213/",
   // a stance in one or two sentences; projects are not mentioned here
   introResearch:
-    "A model is at once a production and a text: it generates, and it can be read. Yuxin Xue’s research moves between the two, from how generative models give form to the possible to how their inner structure becomes intelligible.",
+    "Yuxin Xue works on generative modelling and interpretability: how a credible model of the world is formed from incomplete and noisy observation; how a model’s own cognitive structure and intent take shape, how they may be understood and refined, and whether they warrant trust.",
   // one moving line of interests; true marks a main direction
   interests: [
     ["Generative models", true], ["diffusion models"], ["inverse problems"], ["statistical modelling"], ["climate applications"],
