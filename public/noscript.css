@@ -3,3 +3,6 @@
 #panel article[hidden] { display:flex; margin-top:2.5rem; }
 #panel .close { display:none; }
 @media (max-width: 900px) { #panel { position:static; max-height:none; transform:none; visibility:visible; } }
+.answers { display:block; }
+.answers .off { display:block !important; visibility:visible; margin-top:14px; }
+.tabs [aria-selected="true"] { background:none; }

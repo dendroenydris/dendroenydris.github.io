@@ -3,6 +3,39 @@ const buttons = [...document.querySelectorAll(".entry button")];
 const small = matchMedia("(max-width: 900px)");   // the panel is a sheet at the bottom of the screen
 let opener = null;
 
+// the two directions of the research introduction
+const tabs = [...document.querySelectorAll(".tabs button")];
+function choose(tab) {
+  for (const t of tabs) {
+    const on = t === tab;
+    t.setAttribute("aria-selected", on);
+    t.tabIndex = on ? 0 : -1;
+    document.getElementById(t.getAttribute("aria-controls")).classList.toggle("off", !on);
+  }
+}
+for (const t of tabs) {
+  t.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") choose(t); });
+  t.addEventListener("click", () => choose(t));
+  t.addEventListener("keydown", e => {
+    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+    const other = tabs.find(x => x !== t);
+    choose(other);
+    other.focus();
+  });
+}
+
+// a selected project marks its fields and brings up its direction
+function relate(id) {
+  let direction;
+  for (const f of document.querySelectorAll(".fields span")) {
+    const hit = f.dataset.projects.split(" ").includes(id);
+    f.classList.toggle("hit", hit);
+    if (hit) direction ??= f.closest("[role=tabpanel]");
+  }
+  // on a phone the introduction is out of sight and its height would shift the list
+  if (direction && !small.matches) choose(tabs.find(t => t.getAttribute("aria-controls") === direction.id));
+}
+
 function show(id) {
   if (!buttons.some(b => b.dataset.id === id)) return;
   for (const b of buttons) {
@@ -10,6 +43,7 @@ function show(id) {
   }
   for (const a of panel.querySelectorAll("article")) a.hidden = a.id !== `p-${id}`;
   panel.scrollTop = 0;
+  relate(id);
 }
 
 function close() {

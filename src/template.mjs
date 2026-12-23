@@ -51,8 +51,30 @@ function experience(shown = Infinity) {
   return section("experience", button, `${list("cv", jobs.slice(0, shown))}\n<div class="fold" id="earlier">${list("cv", jobs.slice(shown))}</div>`);
 }
 
-const interests = () => `<h2 class="sr-only">Research interests</h2>
-<dl class="interests">\n${SITE.interests.map(([main, terms]) => `<div><dt>${esc(main)}</dt> <dd>${esc(terms.join(", "))}</dd></div>`).join("\n")}\n</dl>`;
+// an introduction is one sentence, or a lead with two directions to switch between
+const introText = intro => typeof intro === "string" ? intro
+  : `${intro.lead} ${intro.directions.map(d => d.name).join(" and ")}. ${intro.directions.map(d => d.question).join(" ")}`;
+const introduction = (intro, current) => {
+  if (typeof intro === "string") return `<p class="intro">${esc(intro)}</p>`;
+  const { lead, directions, related } = intro;
+  const on = directions.find(d => d.fields.some(x => related[current].includes(x)));
+  const field = x => {
+    const projects = Object.keys(related).filter(id => related[id].includes(x));
+    return `<span data-projects="${projects.join(" ")}"${projects.includes(current) ? ' class="hit"' : ""}>${esc(x)}</span>`;
+  };
+  return `<div class="directions">
+<p class="lead" id="lead">${esc(lead)}</p>
+<div class="tabs" role="tablist" aria-labelledby="lead">
+${directions.map(d => `<button type="button" role="tab" id="t-${d.id}" aria-controls="d-${d.id}" aria-selected="${d === on}"${d === on ? "" : ' tabindex="-1"'}>${esc(d.name)}</button>`).join('\n<span aria-hidden="true">and</span>\n')}
+</div>
+<div class="answers">
+${directions.map(d => `<div role="tabpanel" id="d-${d.id}" aria-labelledby="t-${d.id}"${d === on ? "" : ' class="off"'}>
+<p class="question">${esc(d.question)}</p>
+<p class="fields">${d.fields.map(field).join(", ")}</p>
+</div>`).join("\n")}
+</div>
+</div>`;
+};
 
 const publications = withAuthors => section("publications", "Publications", list("pubs", SITE.publications.map(u => {
   const p = byId[u.id];
@@ -69,7 +91,7 @@ const detail = (p, current) => `<article id="p-${p.id}"${p.id === current ? "" :
 const VIEWS = {
   academic: {
     path: "research", title: "Yuxin Xue, machine learning research", intro: SITE.introResearch, current: "thesis", paper: "#f7f6f1",
-    body: c => [interests(), projects("research", "Research", c), projects("engineering", "Engineering", c), publications(true), education(), experience()],
+    body: c => [projects("research", "Research", c), projects("engineering", "Engineering", c), publications(true), education(), experience()],
   },
   work: {
     path: "work", title: "Yuxin Xue, AI engineer", intro: SITE.introWork, current: "extract", paper: "#dcdfe0",
@@ -104,11 +126,11 @@ export function pages(siteUrl) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${v.title}</title>
-<meta name="description" content="${esc(v.intro)}">
+<meta name="description" content="${esc(introText(v.intro))}">
 <meta name="theme-color" content="${v.paper}">
 <meta property="og:type" content="website">
 <meta property="og:title" content="${v.title}">
-<meta property="og:description" content="${esc(v.intro)}">${url ? `
+<meta property="og:description" content="${esc(introText(v.intro))}">${url ? `
 <meta property="og:url" content="${url}">
 <link rel="canonical" href="${url}">` : ""}
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -120,7 +142,7 @@ export function pages(siteUrl) {
 <body>
 <header class="rail"><h1>${SITE.name}</h1></header>
 <main>
-<p class="intro">${esc(v.intro)}</p>
+${introduction(v.intro, v.current)}
 ${v.body(v.current).join("\n")}
 <section class="contact" aria-label="Contact">
 <a class="mail" href="mailto:${SITE.email}">${SITE.email}</a>

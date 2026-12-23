@@ -5,13 +5,31 @@ export const SITE = {
   github: "https://github.com/dendroenydris",
   linkedin: "https://www.linkedin.com/in/yuxin-x-282b7b213/",
   // a stance in one or two sentences; projects are not mentioned here
-  introResearch:
-    "Yuxin Xue works on generative modelling and interpretability: how a reliable model of the world is formed from incomplete and noisy observation; whether cognitive structure and intent can be discerned within a model, how they take shape, how they may be understood and refined, and how far they warrant trust.",
-  // set in small type under the introduction
-  interests: [
-    ["Generative models", ["diffusion models", "inverse problems", "statistical modelling", "climate applications"]],
-    ["Interpretability", ["mechanistic interpretability", "causal inference", "knowledge representation", "alignment"]],
-  ],
+  // two directions; the reader switches between their questions. `related` ties research projects to the fields:
+  // selecting a project shows its direction and marks these words
+  introResearch: {
+    lead: "Yuxin Xue works on",
+    related: {
+      thesis: ["mechanistic interpretability", "causal inference", "knowledge representation"],
+      diffscale: ["diffusion models", "inverse problems", "climate applications"],
+      latentbridge: ["diffusion models", "inverse problems"],
+      bias: ["alignment"],
+      qald: ["knowledge representation"],
+      ethics: ["knowledge representation", "alignment"],
+    },
+    directions: [
+      {
+        id: "generative", name: "generative modelling",
+        question: "How a reliable model of the world is formed from incomplete and noisy observation.",
+        fields: ["diffusion models", "inverse problems", "statistical modelling", "climate applications"],
+      },
+      {
+        id: "interpretability", name: "interpretability",
+        question: "Whether cognitive structure and intent can be discerned within a model, how they take shape, how they may be understood and refined, and how far they warrant trust.",
+        fields: ["mechanistic interpretability", "causal inference", "knowledge representation", "alignment"],
+      },
+    ],
+  },
   introWork:
     "Yuxin Xue is a full-stack AI engineer. Their practice concerns the passage of language models into use: RAG, agentic and NLP systems, built on vector databases and Azure cloud services, and carried from fine-tuning and evaluation into production.",
 
