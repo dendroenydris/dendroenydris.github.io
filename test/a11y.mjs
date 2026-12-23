@@ -40,6 +40,21 @@ try {
       await scan(page, `${name} opened`);
       await page.keyboard.press("Escape");
       assert.equal(await page.evaluate(() => document.activeElement.dataset.id), "compress", name);
+
+      // research page: a clicked project brings up its direction, marks its fields and does not move the list
+      if (await page.$(".tabs")) for (const [id, direction] of [["latentbridge", "t-generative"], ["ethics", "t-interpretability"]]) {
+        const button = `.entry [data-id="${id}"]`;
+        const top = () => page.$eval(button, b => Math.round(b.getBoundingClientRect().top));
+        await page.$eval(button, b => b.scrollIntoView({ block: "center" }));
+        const before = await top();
+        await page.click(button);
+        await new Promise(r => setTimeout(r, 100));
+        assert.equal(await page.$eval(".tabs [aria-selected=true]", t => t.id), direction, `${name} ${id}`);
+        assert.ok(await page.$eval(`.fields [data-projects~="${id}"]`, f => f.classList.contains("hit")), `${name} ${id}`);
+        assert.ok(Math.abs(await top() - before) <= 1, `${name} ${id}: the list moved`);
+        await page.keyboard.press("Escape");
+        await new Promise(r => setTimeout(r, 400));
+      }
       await page.close();
     }
   }

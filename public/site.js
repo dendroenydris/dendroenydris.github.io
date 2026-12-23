@@ -32,8 +32,12 @@ function relate(id) {
     f.classList.toggle("hit", hit);
     if (hit) direction ??= f.closest("[role=tabpanel]");
   }
-  // on a phone the introduction is out of sight and its height would shift the list
-  if (direction && !small.matches) choose(tabs.find(t => t.getAttribute("aria-controls") === direction.id));
+  if (!direction) return;
+  // in a narrow window the introduction changes its height: keep the list where it is
+  const list = document.querySelector(".entries");
+  const before = list.getBoundingClientRect().top;
+  choose(tabs.find(t => t.getAttribute("aria-controls") === direction.id));
+  scrollBy({ top: list.getBoundingClientRect().top - before, behavior: "instant" });
 }
 
 function show(id) {

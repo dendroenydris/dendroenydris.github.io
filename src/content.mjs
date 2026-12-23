@@ -12,7 +12,7 @@ export const SITE = {
     related: {
       thesis: ["mechanistic interpretability", "causal inference", "knowledge representation"],
       diffscale: ["diffusion models", "inverse problems", "climate applications"],
-      latentbridge: ["diffusion models", "inverse problems"],
+      latentbridge: ["diffusion models", "inverse problems", "climate applications"],
       bias: ["alignment"],
       qald: ["knowledge representation"],
       ethics: ["knowledge representation", "alignment"],

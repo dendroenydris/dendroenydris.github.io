@@ -115,6 +115,7 @@ h1 { writing-mode:vertical-rl; transform:rotate(180deg); font:900 var(--name)/.8
   .tabs button:first-child { flex:0 0 100%; }
   .tabs span { padding:0 10px 0 var(--pad); }
   .answers .off { display:none; }
+  main { overflow-anchor:none; }          /* site.js holds the list in place */
   .contact .mail { font-size:7.4vw; }
   .entry { grid-template-columns:var(--date) minmax(0, 1fr); }
   .entry h3 { padding-right:0; }
