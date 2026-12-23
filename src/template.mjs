@@ -51,6 +51,9 @@ function experience(shown = Infinity) {
   return section("experience", button, `${list("cv", jobs.slice(0, shown))}\n<div class="fold" id="earlier">${list("cv", jobs.slice(shown))}</div>`);
 }
 
+const interests = () => section("interests", `<span class="sr-only">Research interests</span>`,
+  `<dl class="interests">\n${SITE.interests.map(([term, directions]) => `<div><dt>${term}</dt><dd>${esc(directions)}</dd></div>`).join("\n")}\n</dl>`);
+
 const publications = withAuthors => section("publications", "Publications", list("pubs", SITE.publications.map(u => {
   const p = byId[u.id];
   return `<li><span class="year">${u.year}</span><div><h3>${esc(p.title)}</h3><p>${withAuthors ? authors(etAl(p.authors)) + " " : ""}<cite>${esc(u.venue)}</cite>${esc(u.rest)} ${p.links.map(l => link(l, p.title)).join(" ")}</p></div></li>`;
@@ -66,7 +69,7 @@ const detail = (p, current) => `<article id="p-${p.id}"${p.id === current ? "" :
 const VIEWS = {
   academic: {
     path: "research", title: "Yuxin Xue, machine learning research", intro: SITE.introResearch, current: "thesis", paper: "#f7f6f1",
-    body: c => [projects("research", "Research", c), projects("engineering", "Engineering", c), publications(true), education(), experience()],
+    body: c => [interests(), projects("research", "Research", c), projects("engineering", "Engineering", c), publications(true), education(), experience()],
   },
   work: {
     path: "work", title: "Yuxin Xue, AI engineer", intro: SITE.introWork, current: "extract", paper: "#dcdfe0",

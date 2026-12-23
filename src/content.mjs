@@ -6,7 +6,14 @@ export const SITE = {
   linkedin: "https://www.linkedin.com/in/yuxin-x-282b7b213/",
   // a stance in one or two sentences; projects are not mentioned here
   introResearch:
-    "Yuxin Xue’s research addresses the internal organisation of knowledge in generative models: how it is encoded, how it causally mediates behaviour, and how it comes into conflict. It joins mechanistic interpretability with measurement theory, examining the construct validity of the evaluations from which capability and bias are inferred.",
+    "Knowledge holds within a frame: a time, a scale, a norm, a measure. Generative models inherit the statement and leave the frame implicit. Yuxin Xue’s research traces where that frame persists within the model, and what gives way when it shifts.",
+  // the frames named in the introduction, each with its research directions
+  interests: [
+    ["Time", "mechanistic interpretability, knowledge conflicts"],
+    ["Scale", "diffusion models, probabilistic forecasting"],
+    ["Norm", "fairness, formal ethics"],
+    ["Measure", "evaluation, construct validity"],
+  ],
   introWork:
     "Yuxin Xue is a full-stack AI engineer. Their practice concerns the passage of language models into use: RAG, agentic and NLP systems, built on vector databases and Azure cloud services, and carried from fine-tuning and evaluation into production.",
 
