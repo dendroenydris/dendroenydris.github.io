@@ -14,7 +14,7 @@ export const SITE = {
   publications: [
     { year: "2026", id: "diffscale", venue: "Journal of Advances in Modeling Earth Systems", rest: " 18(3)." },
     { year: "2026", id: "bias", venue: "AI and Ethics", rest: ", accepted." },
-    { year: "2024", id: "qald", venue: "Scholarly QALD Challenge, ISWC 2024", rest: ". Honorable Mention. Preprint." },
+    { year: "2024", id: "qald", venue: "Scholarly QALD Challenge, ISWC 2024", rest: "." },
   ],
 
   projects: [
