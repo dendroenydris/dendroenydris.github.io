@@ -5,7 +5,7 @@ export const SITE = {
   github: "https://github.com/dendroenydris",
   linkedin: "https://www.linkedin.com/in/yuxin-x-282b7b213/",
   interest:
-    "I study how language models represent and use what they have learned, and whether evaluations measure what they claim to, so that machine learning systems can be understood, tested and trusted.",
+    "I study how generative models represent and use what they have learned, and whether evaluations measure what they claim to, so that machine learning systems can be understood, tested and trusted.",
 
   interestWork:
     "Full Stack AI Engineer focused on developing RAG, agentic and NLP solutions using Azure Cloud services and vector databases, with experience in LLM fine-tuning, evaluation and production deployment.",
