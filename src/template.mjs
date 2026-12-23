@@ -101,11 +101,11 @@ export function pages(siteUrl) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${v.title}</title>
-<meta name="description" content="${esc(v.intro[0])}">
+<meta name="description" content="${esc(v.intro)}">
 <meta name="theme-color" content="${v.paper}">
 <meta property="og:type" content="website">
 <meta property="og:title" content="${v.title}">
-<meta property="og:description" content="${esc(v.intro[0])}">${url ? `
+<meta property="og:description" content="${esc(v.intro)}">${url ? `
 <meta property="og:url" content="${url}">
 <link rel="canonical" href="${url}">` : ""}
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -117,7 +117,7 @@ export function pages(siteUrl) {
 <body>
 <header class="rail"><h1>${SITE.name}</h1></header>
 <main>
-<div class="intro"><p>${esc(v.intro[0])}</p><p>${esc(v.intro[1])}</p></div>
+<p class="intro">${esc(v.intro)}</p>
 ${v.body(v.current).join("\n")}
 <section class="contact" aria-label="Contact">
 <a class="mail" href="mailto:${SITE.email}">${SITE.email}</a>

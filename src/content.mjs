@@ -4,15 +4,11 @@ export const SITE = {
   email: "yuxin.xue@campus.tu-berlin.de",
   github: "https://github.com/dendroenydris",
   linkedin: "https://www.linkedin.com/in/yuxin-x-282b7b213/",
-  // each introduction: an opening sentence, set large, and the rest
-  introResearch: [
-    "Yuxin Xue’s work concerns the temporality of knowledge in generative models, and the regimes of measurement through which that knowledge becomes legible.",
-    "To learn from a corpus is to inherit its sediment: propositions severed from the moment of their enunciation, categories naturalised by repetition. Xue reads this inheritance from within. In language models, their causal interventions isolate an internal variable of time, and suggest that contradiction arises largely after time has been resolved. In generated images, the unmarked subject proves to be marked, and correction tends to install another norm in its place. In atmospheric modelling, diffusion renders the local as a distribution of possibilities that the coarse forecast leaves undetermined. Evaluation is itself treated as an apparatus, one that constitutes the object it professes to measure. Their work has been pursued at TU Berlin and Fraunhofer HHI, and appears in the Journal of Advances in Modeling Earth Systems and, forthcoming, in AI and Ethics.",
-  ],
-  introWork: [
-    "Yuxin Xue engineers language systems in which every statement remains bound to its evidence.",
-    "Automation displaces the author of a statement without displacing the question of its authority. Xue approaches provenance as a structural condition of the system, prior to any interface. At Qenergy, their register of environmental commitments holds each obligation to the passage that instituted it, and their assistant for management releases no sentence without a source. AccessWright extends this principle to code: a repair is admitted only once an independent verifier has failed to refute it. As a full-stack AI engineer in Berlin, they work with RAG, agentic systems, LLM fine-tuning and evaluation, vector databases and Azure cloud services, through to production deployment.",
-  ],
+  // a stance in one or two sentences; projects are not mentioned here
+  introResearch:
+    "Yuxin Xue’s work concerns the forms in which generative models hold knowledge, and the regimes of measurement through which that knowledge becomes legible.",
+  introWork:
+    "Yuxin Xue engineers language systems in which a statement remains bound to its evidence. As a full-stack AI engineer, they work across RAG, agents, LLM fine-tuning and evaluation, vector databases and Azure cloud services, through to production.",
 
   // id refers to a project below, which supplies title, authors and links
   publications: [
