@@ -31,9 +31,9 @@ h1 { writing-mode:vertical-rl; transform:rotate(180deg); font:900 var(--name)/.8
 .block h2 { padding:13px var(--pad) 9px; font:900 clamp(2.25rem, 3.05vw, 3.5rem)/.8 var(--poster); letter-spacing:-.005em; text-transform:uppercase; }
 
 /* dates share one column on the whole page, so all titles start on the same line */
-.date b, .role, .year, .entry h3, .pubs h3 { font:500 1rem/1.3 var(--sans); }
-.date b, .date small, .role { display:block; }
-.date small { font-size:.8125rem; color:var(--grey); white-space:nowrap; }
+.role, .entry h3, .pubs h3 { font:500 1rem/1.3 var(--sans); }
+.role { display:block; }
+.date, .year { font-size:.84375rem; line-height:1.3rem; white-space:nowrap; }
 
 .entry { position:relative; display:grid; grid-template-columns:var(--date) minmax(0, 1fr) 6.5625rem 11.875rem; padding:9px var(--pad); border-bottom:1px solid var(--rule); }
 .entry:last-child { border-bottom:none; }
@@ -41,7 +41,7 @@ h1 { writing-mode:vertical-rl; transform:rotate(180deg); font:900 var(--name)/.8
 .entry button::after { content:""; position:absolute; inset:0; }   /* the whole row is the target */
 .entry .focus { color:var(--grey); font-size:.84375rem; }
 .entry:is(:hover, :has([aria-current])) { background:var(--mark); }
-.entry:is(:hover, :has([aria-current])), [data-view="work"] .entry:is(:hover, :has([aria-current])) :is(.focus, small) { color:var(--on-mark); }
+.entry:is(:hover, :has([aria-current])), [data-view="work"] .entry:is(:hover, :has([aria-current])) .focus { color:var(--on-mark); }
 .entry button:focus-visible { outline:none; }
 .entry button:focus-visible::after { outline:3px solid var(--on-mark); outline-offset:-6px; }
 
