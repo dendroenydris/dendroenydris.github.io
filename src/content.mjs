@@ -6,9 +6,9 @@ export const SITE = {
   linkedin: "https://www.linkedin.com/in/yuxin-x-282b7b213/",
   // a stance in one or two sentences; projects are not mentioned here
   introResearch:
-    "Yuxin Xue’s work concerns the forms in which generative models hold knowledge, and the regimes of measurement through which that knowledge becomes legible.",
+    "Yuxin Xue studies how generative models represent and act upon what they have learned, and the validity of the measures by which they are judged, so that machine learning systems may be understood, tested and trusted.",
   introWork:
-    "Yuxin Xue engineers language systems in which a statement remains bound to its evidence. As a full-stack AI engineer, they work across RAG, agents, LLM fine-tuning and evaluation, vector databases and Azure cloud services, through to production.",
+    "Yuxin Xue is a full-stack AI engineer. Their practice concerns the passage of language models into use: RAG, agentic and NLP systems, built on vector databases and Azure cloud services, and carried from fine-tuning and evaluation into production.",
 
   // id refers to a project below, which supplies title, authors and links
   publications: [
