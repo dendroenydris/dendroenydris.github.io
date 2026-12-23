@@ -15,11 +15,14 @@ function span({ from, to, label }) {
   return y1 === y2 ? `${MON[m1 - 1]} – ${MON[m2 - 1]} ${y2}` : `${MON[m1 - 1]} ${y1} – ${MON[m2 - 1]} ${y2}`;
 }
 
-// Start above, end below, each month with its own year; one plain sentence for screen readers.
+// Large years with the months below them. A period across years shows both years, each above its own month.
 function date(p) {
-  const month = d => `${MON[d.slice(5) - 1]} ${d.slice(0, 4)}`;
-  const lines = p.label ? p.label.split(" ") : [`${month(p.from)} –`, p.to ? month(p.to) : "now"];
-  return `<span class="date"><span aria-hidden="true">${lines.join("<br>")}</span><span class="sr-only">${span(p).replace("–", "to")}</span></span>`;
+  const year = d => d.slice(0, 4), month = d => MON[d.slice(5) - 1];
+  const parts = p.label ? [[year(p.from), p.label.split(" ")[0]]]
+    : p.to === null ? [[year(p.from), month(p.from)], ["now", ""]]
+    : year(p.from) === year(p.to) ? [[year(p.from), `${month(p.from)}–${month(p.to)}`]]
+    : [[year(p.from), month(p.from)], [year(p.to), month(p.to)]];
+  return `<span class="date"><span aria-hidden="true">${parts.map(([y, m]) => `<span><b>${y}</b>${m}</span>`).join("")}</span><span class="sr-only">${span(p).replace("–", "to")}</span></span>`;
 }
 
 const KIND = { "Journal article": "article", "Preprint": "preprint", "M.Sc. thesis": "thesis", "B.Sc. project": "project", "Research project": "project" };

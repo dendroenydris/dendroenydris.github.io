@@ -13,6 +13,8 @@ async function scan(page, name) {
   const found = await page.evaluate(() => axe.run(document, { runOnly: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"] }));
   for (const v of found.violations) problems.push(`${name}: ${v.id} (${v.impact}) ${v.nodes.map(n => n.target).join(", ")}`);
   const wide = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+  const tight = await page.$$eval(".date > [aria-hidden]", all => all.filter(d => d.lastElementChild.getBoundingClientRect().right > d.closest("li").children[1].getBoundingClientRect().left - 6).length);
+  if (tight) problems.push(`${name}: ${tight} dates run into the text beside them`);
   if (wide > 0) problems.push(`${name}: scrolls sideways by ${wide}px`);
 }
 
